@@ -1,6 +1,65 @@
 <!DOCTYPE html>
 <html lang="en" xmlns:th="http://www.thymeleaf.org">
 <head>
+  <style>
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f4f6f9;
+        margin: 40px;
+        color: #333;
+    }
+
+    h1 {
+        color: #1e3a5f;
+        text-align: center;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        background-color: white;
+        margin-bottom: 30px;
+    }
+
+    th, td {
+        padding: 15px;
+        border: 1px solid #ddd;
+        text-align: left;
+    }
+
+    th {
+        background-color: #2563eb;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background-color: #f1f5f9;
+    }
+
+    form {
+        background-color: white;
+        padding: 25px;
+        border-radius: 10px;
+        max-width: 500px;
+    }
+
+    input {
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        width: 90%;
+    }
+
+    button, input[type="submit"] {
+        background-color: #2563eb;
+        color: white;
+        padding: 12px 20px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+</style>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link href="style.css" rel="stylesheet"  >
