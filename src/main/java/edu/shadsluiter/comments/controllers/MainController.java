@@ -7,27 +7,45 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 
 import edu.shadsluiter.comments.data.CommentsDAO;
+import edu.shadsluiter.comments.model.AppComment;
+
+import java.util.List;
+import java.util.ArrayList;
 
 @Controller
 public class MainController {
 
-    // Simple in-memory DAO instance for now
     private final CommentsDAO commentsDAO = new CommentsDAO();
 
-    // Show the page with the list of comments
     @GetMapping("/")
-    public String index(Model model) {
-        model.addAttribute("comments", commentsDAO.getComments());
-        return "index";  // resolves to src/main/resources/templates/index.html
+    public String index(
+            @RequestParam(required = false) String author,
+            Model model) {
+
+        List<AppComment> allComments = commentsDAO.getComments();
+        List<AppComment> filteredComments = new ArrayList<>();
+
+        if (author == null || author.isBlank()) {
+            filteredComments.addAll(allComments);
+        } else {
+            for (AppComment comment : allComments) {
+                if (author.trim().equalsIgnoreCase(comment.getAuthor())) {
+                    filteredComments.add(comment);
+                }
+            }
+        }
+
+        model.addAttribute("comments", filteredComments);
+        model.addAttribute("totalCount", allComments.size());
+        model.addAttribute("displayedCount", filteredComments.size());
+        model.addAttribute("author", author);
+
+        return "index";
     }
 
-    // Handle the form submission
     @PostMapping("/submitComment")
     public String submitComment(String author, String content) {
         commentsDAO.addComment(author, content);
-
-        // PRG pattern: redirect so refresh doesn’t resubmit the form
         return "redirect:/";
     }
- 
 }

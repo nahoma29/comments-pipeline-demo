@@ -66,6 +66,21 @@
 <div class="container">
 <h1>Welcome to my automated comments application!</h1>
   <!-- table of comments-->
+   <form method="get" action="/">
+    <label for="authorFilter">Filter by author:</label>
+
+    <input type="text" id="authorFilter"
+           name="author" th:value="${author}"
+           placeholder="Enter author name">
+
+    <button type="submit">Filter</button>
+    <a href="/">Show All</a>
+</form>
+
+<p>
+    Showing <strong th:text="${displayedCount}"></strong>
+    of <strong th:text="${totalCount}"></strong> comments.
+</p>
  <table>
     <thead>
         <tr>
