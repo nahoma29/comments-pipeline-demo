@@ -1,5 +1,5 @@
-# Use a Java 17 runtime
-FROM eclipse-temurin:17-jdk
+# Use a Java 21 runtime
+FROM eclipse-temurin:21-jre
 
 # Create a working directory inside the container
 WORKDIR /app
